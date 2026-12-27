@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>ARTH AI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="tab-home" class="tab active">
+      <h1>ARTH AI</h1>
+      <button id="orb" aria-label="बोलिए"></button>
+      <p id="status"></p>
+      <p id="lastReply"></p>
+      <button id="installBtn" class="btn" hidden>📲 होम स्क्रीन पर इंस्टॉल करें</button>
+      <div class="card">
+        <label class="row">
+          <span><b>"Hey Arth" हैंड्स-फ़्री</b><br><small>सिर्फ़ तब चलता है जब पेज खुला और स्क्रीन ऑन हो</small></span>
+          <input type="checkbox" id="hfToggle">
+        </label>
+      </div>
+      <div class="card" id="agentsCard"></div>
+      <div id="pickedFiles"></div>
+    </section>
+
+    <section id="tab-chat" class="tab">
+      <div id="chatLog"></div>
+      <form id="chatForm">
+        <input id="chatInput" type="text" placeholder="लिखिए…" autocomplete="off">
+        <button class="btn" type="submit">भेजें</button>
+      </form>
+    </section>
+
+    <section id="tab-tasks" class="tab">
+      <h2>Task Manager</h2>
+      <div id="taskList"></div>
+    </section>
+
+    <section id="tab-settings" class="tab">
+      <h2>Settings</h2>
+      <label>Claude API Key
+        <input id="apiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
+      </label>
+      <small>console.anthropic.com से बनाइए। API इस्तेमाल पर पैसे लगते हैं। Key सिर्फ़ इस फ़ोन के ब्राउज़र में रहती है।</small>
+      <label>Claude Model
+        <input id="model" type="text">
+      </label>
+      <p><b>बोलने की भाषा</b></p>
+      <label class="row"><span>हिंदी / Hinglish</span><input type="radio" name="lang" value="hi-IN"></label>
+      <label class="row"><span>English</span><input type="radio" name="lang" value="en-IN"></label>
+      <label class="row"><span>जवाब बोलकर सुनाओ</span><input type="checkbox" id="speak"></label>
+      <button id="saveBtn" class="btn">Save</button>
+      <button id="testBtn" class="btn ghost">Claude से जुड़ना टेस्ट करें</button>
+      <p id="testResult"></p>
+      <button id="clearBtn" class="btn ghost">API key हटाएँ</button>
+    </section>
+  </main>
+
+  <nav id="nav">
+    <button data-tab="home" class="active">🏠<span>Home</span></button>
+    <button data-tab="chat">💬<span>Chat</span></button>
+    <button data-tab="tasks">📋<span>Tasks</span></button>
+    <button data-tab="settings">⚙️<span>Settings</span></button>
+  </nav>
+
+  <div id="modal" class="modal hidden">
+    <div class="sheet">
+      <h3>अनुमति चाहिए</h3>
+      <ul id="modalList"></ul>
+      <div class="row2">
+        <button id="noBtn" class="btn ghost">नहीं</button>
+        <button id="yesBtn" class="btn">हाँ, करो</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <input type="file" id="filePicker" accept="image/*,video/*" multiple hidden>
+
+  <script src="core.js"></script>
+  <script src="agents.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+:root { --bg:#000; --panel:#121212; --orange:#ff7a00; --gold:#ffc857; --text:#fff; --dim:#8a8a8a; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, "Noto Sans Devanagari", sans-serif; }
+main { padding: 16px 16px calc(90px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto; }
+.tab { display: none; }
+.tab.active { display: block; }
+h1 { text-align: center; color: var(--gold); letter-spacing: 3px; margin: 8px 0 18px; }
+h2 { color: var(--gold); }
+#orb {
+  display: block; margin: 0 auto; width: 190px; height: 190px; border: 0; border-radius: 50%; cursor: pointer;
+  background: radial-gradient(circle, var(--gold) 0%, var(--orange) 55%, transparent 72%);
+  box-shadow: 0 0 60px rgba(255,122,0,.45); animation: pulse 3.2s ease-in-out infinite;
+}
+#orb.listening { animation: pulse 0.9s ease-in-out infinite; box-shadow: 0 0 90px rgba(255,200,87,.8); }
+@keyframes pulse { 0%,100% { transform: scale(.93); } 50% { transform: scale(1.07); } }
+#status { text-align: center; margin: 14px 0 4px; }
+#lastReply { text-align: center; color: var(--gold); min-height: 1.4em; }
+.card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,200,87,.15); border-radius: 16px; padding: 14px; margin: 12px 0; backdrop-filter: blur(8px); }
+.card div { font-size: 13px; margin-top: 4px; }
+.dim, small { color: var(--dim); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 10px 0; }
+.row input { width: 22px; height: 22px; flex: none; accent-color: var(--orange); }
+.btn { background: var(--orange); color: #000; border: 0; border-radius: 12px; padding: 12px 18px; font-weight: 700; font-size: 15px; margin: 8px 0; }
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+label { display: block; margin: 12px 0 4px; }
+input[type=text], input[type=password] { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #333; background: #0b0b0b; color: #fff; font-size: 15px; margin-top: 6px; }
+#chatLog { height: calc(100vh - 190px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 85%; padding: 10px 12px; border-radius: 14px; white-space: pre-wrap; word-break: break-word; }
+.msg.user { align-self: flex-end; background: var(--orange); color: #000; }
+.msg.arth { align-self: flex-start; background: var(--panel); }
+.msg.sys { align-self: flex-start; background: #1b1405; color: var(--gold); font-size: 14px; }
+.chip { margin-top: 6px; background: transparent; color: var(--gold); border: 1px solid var(--gold); border-radius: 10px; padding: 8px 10px; }
+#chatForm { display: flex; gap: 8px; margin-top: 8px; }
+#chatForm input { flex: 1; margin: 0; }
+.task b { display: block; }
+.st { font-size: 12px; color: var(--gold); margin: 2px 0; }
+.st.COMPLETED { color: #4caf50; } .st.FAILED { color: #e53935; } .st.CANCELLED { color: var(--dim); }
+#pickedFiles img { width: 30%; margin: 1.5%; border-radius: 10px; }
+#nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: #0b0b0b; border-top: 1px solid #222; padding-bottom: env(safe-area-inset-bottom); }
+#nav button { flex: 1; background: none; border: 0; color: var(--dim); padding: 10px 0 8px; font-size: 20px; display: flex; flex-direction: column; align-items: center; }
+#nav button span { font-size: 11px; }
+#nav button.active { color: var(--gold); }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: flex; align-items: flex-end; z-index: 10; }
+.modal.hidden { display: none; }
+.sheet { background: #141414; width: 100%; border-radius: 20px 20px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); border-top: 2px solid var(--orange); }
+.sheet h3 { margin: 0 0 8px; color: var(--gold); }
+.row2 { display: flex; gap: 10px; } .row2 .btn { flex: 1; }
+#toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: #222; color: #fff; padding: 10px 16px; border-radius: 20px; opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 20; max-width: 90%; text-align: center; }
+#toast.show { opacity: 1; }
